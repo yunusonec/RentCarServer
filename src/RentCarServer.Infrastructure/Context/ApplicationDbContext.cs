@@ -35,7 +35,7 @@ internal sealed class ApplicationDbContext : DbContext, IUnitOfWork
         var entries = ChangeTracker.Entries<Entity>();
 
         HttpContextAccessor httpContextAccessor = new();
-        string userIdString =
+        string userIdString = 
             httpContextAccessor
             .HttpContext!
             .User
