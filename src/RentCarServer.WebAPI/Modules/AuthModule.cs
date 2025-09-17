@@ -8,7 +8,8 @@ namespace RentCarServer.WebAPI.Modules
     {
         public static void MapAuth(this IEndpointRouteBuilder builder)
         {
-            var app = builder.MapGroup("/auth");
+            var app = builder.MapGroup("/auth")
+                .RequireRateLimiting("login-fixed");
 
             app.MapPost("/login",
                 async (LoginCommand request, ISender sender, CancellationToken cancellationToken) =>
